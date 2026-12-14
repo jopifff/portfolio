@@ -1,14 +1,12 @@
 // Configuration des fichiers GeoJSON locaux
 const dataPaths = {
-    regions: "data/regions.json",
-    districts: "data/districts.json",
     parcs: "data/parcs.json",
     primates: "data/primates.json"
 };
 
 // Variables
 var map, primateLayer;
-var regionsLayer, districtsLayer, parcsLayer;
+var parcsLayer;
 var allPrimatesGeoJSON = null;
 var allEspecesData = [];
 
@@ -83,36 +81,6 @@ function getParkColor(type) {
 
 // --- CHARGEMENT DES DONNÉES LOCALES (GEOJSON) ---
 
-// Régions
-regionsLayer = L.geoJSON(null, {
-    style: {
-        color: '#444',
-        weight: 1.5,
-        fillOpacity: 0,
-        interactive: false
-    }
-}).addTo(map);
-
-fetch(dataPaths.regions)
-    .then(r => r.json())
-    .then(data => regionsLayer.addData(data))
-    .catch(err => console.error("Erreur chargement regions.json :", err));
-
-// Districts
-districtsLayer = L.geoJSON(null, {
-    style: {
-        color: '#888',
-        weight: 0.5,
-        fillOpacity: 0,
-        interactive: false
-    }
-}).addTo(map);
-
-fetch(dataPaths.districts)
-    .then(r => r.json())
-    .then(data => districtsLayer.addData(data))
-    .catch(err => console.error("Erreur chargement districts.json :", err));
-
 // Test rapide d'intersection par emprise (bounding box) entre une aire protégée et une espèce
 function intersectsBounds(parkLayer, primateFeature) {
     if (!parkLayer.getBounds || !parkLayer.getBounds().isValid()) return false;
@@ -162,7 +130,10 @@ parcsLayer = L.geoJSON(null, {
 }).addTo(map);
 
 fetch(dataPaths.parcs)
-    .then(r => r.json())
+    .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+    })
     .then(data => parcsLayer.addData(data))
     .catch(err => console.error("Erreur chargement parcs.json :", err));
 
@@ -185,25 +156,18 @@ legend.addTo(map);
 
 // --- GESTION DES CHECKBOX (COUCHES) ---
 
-document.getElementById('check-parcs').addEventListener('change', function(e) {
-    if (e.target.checked) {
-        parcsLayer.addTo(map);
-        legend.addTo(map);
-    } else {
-        parcsLayer.remove();
-        legend.remove();
-    }
-});
-
-document.getElementById('check-districts').addEventListener('change', function(e) {
-    if (e.target.checked) {
-        if (!map.hasLayer(regionsLayer)) regionsLayer.addTo(map);
-        if (!map.hasLayer(districtsLayer)) districtsLayer.addTo(map);
-    } else {
-        if (map.hasLayer(regionsLayer)) regionsLayer.remove();
-        if (map.hasLayer(districtsLayer)) districtsLayer.remove();
-    }
-});
+var checkParcs = document.getElementById('check-parcs');
+if (checkParcs) {
+    checkParcs.addEventListener('change', function(e) {
+        if (e.target.checked) {
+            parcsLayer.addTo(map);
+            legend.addTo(map);
+        } else {
+            parcsLayer.remove();
+            legend.remove();
+        }
+    });
+}
 
 // --- LOGIQUE PRIMATES ---
 
@@ -217,6 +181,7 @@ const genreMapping = {
 
 function updateDropdown() {
     const select = document.getElementById("select-espece");
+    if (!select) return;
     select.innerHTML = '<option value="">-- Sélectionner --</option>';
 
     const checked = document.querySelectorAll('#uicn-filters input:checked');
@@ -257,7 +222,10 @@ function updateDropdown() {
 
 // Chargement unique du GeoJSON primates
 fetch(dataPaths.primates)
-    .then(r => r.json())
+    .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+    })
     .then(data => {
         allPrimatesGeoJSON = data;
 
@@ -322,34 +290,37 @@ function afficherFiche(props) {
 
 // --- INTERACTION PRINCIPALE (CARTE) ---
 
-document.getElementById("select-espece").addEventListener("change", function(e) {
-    var nom = e.target.value;
+var selectEspece = document.getElementById("select-espece");
+if (selectEspece) {
+    selectEspece.addEventListener("change", function(e) {
+        var nom = e.target.value;
 
-    if (primateLayer) map.removeLayer(primateLayer);
+        if (primateLayer) map.removeLayer(primateLayer);
 
-    if (nom === "" || !allPrimatesGeoJSON) {
-        document.getElementById("info-default").style.display = "block";
-        document.getElementById("info-content").style.display = "none";
-        return;
-    }
-
-    const filteredGeoJSON = {
-        type: "FeatureCollection",
-        features: (allPrimatesGeoJSON.features || []).filter(f => f.properties.scientific === nom)
-    };
-
-    primateLayer = L.geoJSON(filteredGeoJSON, {
-        style: function(feature) {
-            var c = getPrimateColor(feature.properties.dimcate);
-            return { color: c, fillColor: c, weight: 2, fillOpacity: 0.5 };
+        if (nom === "" || !allPrimatesGeoJSON) {
+            document.getElementById("info-default").style.display = "block";
+            document.getElementById("info-content").style.display = "none";
+            return;
         }
-    }).addTo(map);
 
-    if (primateLayer.getBounds().isValid()) {
-        map.fitBounds(primateLayer.getBounds(), { padding: [50, 50], maxZoom: 9 });
-    }
+        const filteredGeoJSON = {
+            type: "FeatureCollection",
+            features: (allPrimatesGeoJSON.features || []).filter(f => f.properties.scientific === nom)
+        };
 
-    if (filteredGeoJSON.features.length > 0) {
-        afficherFiche(filteredGeoJSON.features[0].properties);
-    }
-});
+        primateLayer = L.geoJSON(filteredGeoJSON, {
+            style: function(feature) {
+                var c = getPrimateColor(feature.properties.dimcate);
+                return { color: c, fillColor: c, weight: 2, fillOpacity: 0.5 };
+            }
+        }).addTo(map);
+
+        if (primateLayer.getBounds().isValid()) {
+            map.fitBounds(primateLayer.getBounds(), { padding: [50, 50], maxZoom: 9 });
+        }
+
+        if (filteredGeoJSON.features.length > 0) {
+            afficherFiche(filteredGeoJSON.features[0].properties);
+        }
+    });
+}
