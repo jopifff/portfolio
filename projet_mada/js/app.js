@@ -81,7 +81,6 @@ function getParkColor(type) {
 
 // --- CHARGEMENT DES DONNÉES LOCALES (GEOJSON) ---
 
-// Test rapide d'intersection par emprise (bounding box) entre une aire protégée et une espèce
 function intersectsBounds(parkLayer, primateFeature) {
     if (!parkLayer.getBounds || !parkLayer.getBounds().isValid()) return false;
     const parkBounds = parkLayer.getBounds();
