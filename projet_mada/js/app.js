@@ -1,7 +1,7 @@
 // Configuration des fichiers GeoJSON locaux
 const dataPaths = {
-    parcs: "data/parcs.json",
-    primates: "data/primates.json"
+    parcs: "data/parcs_mada.json",
+    primates: "data/primates_repartition.json"
 };
 
 // Variables
@@ -134,7 +134,7 @@ fetch(dataPaths.parcs)
         return r.json();
     })
     .then(data => parcsLayer.addData(data))
-    .catch(err => console.error("Erreur chargement parcs.json :", err));
+    .catch(err => console.error("Erreur chargement parcs_mada.json :", err));
 
 // Légende Parcs
 var legend = L.control({ position: 'bottomright' });
@@ -244,7 +244,7 @@ fetch(dataPaths.primates)
 
         updateDropdown();
     })
-    .catch(err => console.error("Erreur chargement primates.json :", err));
+    .catch(err => console.error("Erreur chargement primates_repartition.json :", err));
 
 document.querySelectorAll('#uicn-filters input').forEach(cb => {
     cb.addEventListener('change', updateDropdown);
