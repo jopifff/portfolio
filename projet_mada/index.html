@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Primates de Madagascar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <div id="app-container">
+        <header>
+            <h1>Visualisation des aires de répartition des Primates de Madagascar</h1>
+            <p>Réalisation : Joseph MOULENES et Nolan SAVARIT, Université Paul Valéry Montpellier III</p>
+            <p>Sources : UICN, UNEP-WCMC, OCHA & Wikipedia</p>
+        </header>
+
+        <div id="main-content">
+            <div id="map-container">
+                <div id="map"></div>
+            </div>
+
+            <aside id="sidebar">
+                
+                <div class="panel">
+                    <h3>Selection d'Espèce</h3>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-weight:500; font-size:16px;">Filtrer par statut UICN :</label>
+                        <div id="uicn-filters" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:5px;">
+                            <label><input type="checkbox" value="CR" checked> <span style="color:#d63031; font-weight:bold;">CR</span></label>
+                            <label><input type="checkbox" value="EN" checked> <span style="color:#e17055; font-weight:bold;">EN</span></label>
+                            <label><input type="checkbox" value="VU" checked> <span style="color:#fdcb6e; font-weight:bold;">VU</span></label>
+                            <label><input type="checkbox" value="NT" checked> <span style="color:#00b894; font-weight:bold;">NT</span></label>
+                            <label><input type="checkbox" value="LC" checked> <span style="color:#0984e3; font-weight:bold;">LC</span></label>
+                        </div>
+                    </div>
+
+                    <label style="font-weight:500; font-size:16px;">Choisir une espèce :</label>
+                    <select id="select-espece">
+                        <option value="">Sélectionner ici</option>
+                    </select>
+                </div>
+
+                <div id="infos-espece" class="info-card">
+                    <div id="info-default" style="text-align:center; color:#888; padding:20px;">
+                        <p>Sélectionner une espèce pour voir sa fiche.</p>
+                    </div>
+
+                    <div id="info-content" style="display:none;">
+                        <div class="card-header">
+                            <img id="espece-img" src="" alt="Photo espèce" />
+                            <span id="espece-uicn-badge" class="uicn-badge"></span>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="espece-nom-fr"></h2>
+                            <h4 id="espece-nom-sci"></h4>
+                            
+                            <div class="statut-row">
+                                <strong>Statut :</strong> 
+                                <span id="espece-statut-text"></span>
+                            </div>
+
+                            <a id="espece-lien" href="#" target="_blank" class="btn-uicn">
+                                Fiche UICN
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top: 20px;">
+                    <h3>Fond de carte & Couches</h3>
+
+                    <div style="margin-bottom: 14px;">
+                        <label for="select-fond-carte" style="font-weight:500; font-size:15px; display:block; margin-bottom:5px;">
+                            Fond de carte :
+                        </label>
+                        <select id="select-fond-carte" style="width:100%; padding:6px;">
+                            <option value="clair" selected>Fond clair</option>
+                            <option value="satellite">Satellite</option>
+                        </select>
+                    </div>
+
+                    <div class="layer-control">
+                        <input type="checkbox" id="check-parcs" checked>
+                        <label for="check-parcs">Aires protégées</label>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio : Géomatique, Conservation et Biodiversité</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --primary: #1f5135;
+      --primary-hover: #163b26;
+      --accent: #e6efe9;
+      --text: #1f2923;
+      --muted: #5a6b60;
+      --border: #dce4de;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Conteneur principal */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* En-tête Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      margin-bottom: 48px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--accent); }
+
+    /* Sections */
+    section { margin-bottom: 56px; }
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    /* Cartes Projets Interactifs */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .project-card h3 {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .embed-box {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #eef2ef;
+    }
+
+    /* Grille PDF */
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .pdf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pdf-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .pdf-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Galerie Naturaliste */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8e4;
+    }
+    .photo-caption {
+      padding: 12px 14px;
+    }
+    .photo-species {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .photo-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Lightbox (agrandissement photo) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 18, 0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 24px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .lightbox-text {
+      color: #fff;
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+    footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 28px 20px; }
+      .hero h1 { font-size: 1.55rem; }
+      .embed-box { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Joseph Moulènes</a>
+      <div class="nav-links">
+        <a href="#interactif">Cartes interactives</a>
+        <a href="#documents">Projets d'études</a>
+        <a href="#naturaliste">Rubrique naturaliste</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Présentation -->
+    <header class="hero">
+      <h1>Joseph Moulènes : Géomatique, Conservation et Biodiversité</h1>
+      <p class="hero-sub">
+        Diplômé d’un Master en Géomatique (Université Paul-Valéry Montpellier III, Université de Montpellier et AgroParisTech), passionné par l'ornithologie et la conservation de la faune sauvage. À l’aide de mes compétences en géomatique, en informatique et de mon approche naturaliste, je développe des outils et des analyses au service de la connaissance et de la préservation de la biodiversité.
+      </p>
+      <div class="tags">
+        <span class="tag">QGIS</span>
+        <span class="tag">Suite ArcGIS</span>
+        <span class="tag">Base de Donnée</span>
+        <span class="tag">Développement (Python, JavaScript, R)</span>
+        <span class="tag">Webmapping (Leaflet, OpenLayers)</span>
+        <span class="tag">Télédétection</span>
+        <span class="tag">Ornithologie</span>
+        <span class="tag">Sciences participatives</span>
+      </div>
+      <div class="btn-group">
+        <a href="mailto:jmoulenes@gmail.com" class="btn btn-primary">Me contacter</a>
+        <a href="docs/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Voir mon CV (PDF)</a>
+      </div>
+      <p style="margin-top: 10px; font-size: 0.9rem; color: var(--muted);">
+        Ou directement par mail : <strong>jmoulenes@gmail.com</strong>
+    </p>
+    </header>
+
+    <!-- Section 1 : Cartes interactives -->
+    <section id="interactif">
+      <h2 class="section-title">Cartes interactives et Webmapping</h2>
+      <p class="section-desc">Applications cartographiques et récits interactifs explorables directement ci-dessous ou en plein écran.</p>
+
+      <!-- Projet 1 : Leaflet Primates Madagascar -->
+      <article class="project-card">
+        <div class="project-header">
+          <div>
+            <h3>Aires de répartition et statut UICN des primates de Madagascar</h3>
+          </div>
+          <a href="projet_mada/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Ouvrir en plein écran ↗
+          </a>
+        </div>
+        <p>
+          Webmap interactive développée avec Leaflet permettant de filtrer les espèces par statut de conservation UICN, de consulter leur fiche descriptive et de croiser leur aire de répartition avec les aires protégées malgaches. Travail réalisé avec Nolan SAVARIT.
+        </p>
+        <div class="tags">
+          <span class="tag">Leaflet</span>
+          <span class="tag">HTML / CSS / JS</span>
+          <span class="tag">Données UICN</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">API externes</span>
+        </div>
+        <iframe
+          class="embed-box"
+          src="projet_mada/index.html"
+          title="Webmap interactive des primates de Madagascar"
+          loading="lazy">
+        </iframe>
+      </article>
+
+    <!-- Projet 2 : StoryMap Gnous -->
+      <article class="project-card">
+        <div class="project-header">
+          <div>
+            <h3>Méthodes de suivi de la faune : la grande migration des gnous</h3>
+          </div>
+          <a href="https://storymaps.arcgis.com/stories/13cb794d6280455cabd3a27a857aae40" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Explorer la StoryMap interactive ↗
+          </a>
+        </div>
+        <p>
+          Présentation cartographique interactive dédiée aux protocoles et technologies de suivi des populations animales, illustrée à travers la grande migration des gnous en Afrique de l’Est. Travail réalisé avec Malo VIGNARD.
+        </p>
+        <div class="tags">
+          <span class="tag">Suite ArcGIS (StoryMaps, Dashboard...)</span>
+          <span class="tag">Suivi animalier</span>
+          <span class="tag">Vulgarisation</span>
+          <span class="tag">Bases de données spatialisées</span>
+        </div>
+        <a href="https://storymaps.arcgis.com/stories/13cb794d6280455cabd3a27a857aae40" target="_blank" rel="noopener noreferrer" style="display:block; margin: 14px 0;">
+          <img src="images/gnou.png" alt="Aperçu de la StoryMap sur la grande migration des gnous" loading="lazy" style="width:100%; max-height:540px; object-fit:cover; border-radius:8px;" />
+        </a>
+      </article>
+    </section>
+
+    <!-- Section 2 : Études & Cartes PDF -->
+    <section id="documents">
+      <h2 class="section-title">Projets d'études et Cartographie</h2>
+      <p class="section-desc">Travaux d'analyse spatiale et planches cartographiques.</p>
+
+      <div class="pdf-grid">
+        <article class="pdf-card">
+          <div>
+            <h3>Trame noire et Chiroptères</h3>
+            <p>
+              Conception d’un protocole d’évaluation et d’analyse spatiale de l’impact de la pollution lumineuse sur les continuités écologiques des chauves-souris.
+            </p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom: 14px;">
+              <span class="tag">SIG</span>
+              <span class="tag">Trame noire</span>
+              <span class="tag">Chiroptères</span>
+            </div>
+            <a href="docs/trame_noire_chiro.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Consulter le PDF ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="pdf-card">
+          <div>
+            <h3>Portfolio de cartes (Licence)</h3>
+            <p>
+              Sélection de réalisations cartographiques thématiques et analytiques produites au cours de mon parcours universitaire (Licence à l'IGARUN).
+            </p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom: 14px;">
+              <span class="tag">Cartographie</span>
+              <span class="tag">Sémiologie</span>
+              <span class="tag">Cartographie statistique</span>
+            </div>
+            <a href="docs/portfolio_license.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Consulter le PDF ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3 : Rubrique Naturaliste -->
+    <section id="naturaliste">
+      <h2 class="section-title">Rubrique naturaliste : Observations de terrain</h2>
+      <p class="section-desc">
+        <div class="btn-group" style="margin-bottom: 22px;">
+          <a href="https://ebird.org/profile/ODM2OTE1Nw" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Profil eBird ↗
+          </a>
+          <a href="https://www.inaturalist.org/observations?place_id=any&user_id=joseph19472&verifiable=any" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Observations iNaturalist ↗
+          </a>
+        </div>
+      </p>
+
+      <!-- Sous-bloc 1 : Laos et Vietnam - Septembre et Octobre 2026 (9 photos = 3x3) -->
+      <h3 class="gallery-subtitle" style="margin-top: 32px;">Laos et Vietnam - Automne 2026</h3>
+      <div class="gallery-grid">
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_calaopie.png" alt="Calao Pie" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Calao pie</div>
+            <div class="photo-sci"><em>Anthracoceros albirostris</em></div>
+            <div class="photo-meta">Cuc Phuong • Oct 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_langurdelacour.png" alt="Langur de Delacour" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Langur de Delacour</div>
+            <div class="photo-sci"><em>Trachypithecus delacouri</em></div>
+            <div class="photo-meta">Van Long • Oct 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/la_lezardpapillon.png" alt="Agame papillon" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Agame papillon</div>
+            <div class="photo-sci"><em>Leiolepis rubritaeniata</em></div>
+            <div class="photo-meta">Vientiane • Sept 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_orite.png" alt="Orite à tête rousse" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Orite à tête rousse</div>
+            <div class="photo-sci"><em>Aegithalos concinnus</em></div>
+            <div class="photo-meta">Sapa • Oct 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_toupaye.png" alt="Toupaye de Belanger" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Toupaye de Belanger</div>
+            <div class="photo-sci"><em>Tupaia belangeri</em></div>
+            <div class="photo-meta">Sapa • Oct 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_bouscarle.png" alt="Bouscarle de Temminck" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Bouscarle de Temminck</div>
+            <div class="photo-sci"><em>Phyllergates cucullatus</em></div>
+            <div class="photo-meta">Sapa • Oct 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_bondree.png" alt="Bondrée orientale" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Bondrée orientale</div>
+            <div class="photo-sci"><em>Pernis ptilorhynchus</em></div>
+            <div class="photo-meta">Tam Dao • Oct 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_garrul.png" alt="Garrulaxe de Maës" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Garrulaxe de Maës</div>
+            <div class="photo-sci"><em>Garrulax maesi</em></div>
+            <div class="photo-meta">Tam Dao • Oct 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/vn_tarier.png" alt="Tarier gris" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Tarier gris</div>
+            <div class="photo-sci"><em>Saxicola ferreus</em></div>
+            <div class="photo-meta">Tam Dao • Oct 2026</div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Sous-bloc 2 : France 2026 (9 photos = 3x3) -->
+      <h3 class="gallery-subtitle" style="margin-top: 32px;">France 2026</h3>
+      <div class="gallery-grid">
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_gorgebleue.jpg" alt="Gorgebleue à miroir" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Gorgebleue à miroir</div>
+            <div class="photo-sci"><em>Luscinia svecica</em></div>
+            <div class="photo-meta">Seine-et-Marne • Mai 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_couleuvre.jpg" alt="Couleuvre de Montpellier" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Couleuvre de Montpellier</div>
+            <div class="photo-sci"><em>Malpolon monspessulanus</em></div>
+            <div class="photo-meta">Hérault • Mai 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_grosbec.png" alt="Gros-bec casse-noyaux" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Gros-bec casse-noyaux</div>
+            <div class="photo-sci"><em>Coccothraustes coccothraustes</em></div>
+            <div class="photo-meta">Corrèze • Août 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_renard.jpg" alt="Renard roux" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Renard roux</div>
+            <div class="photo-sci"><em>Vulpes vulpes</em></div>
+            <div class="photo-meta">Seine-et-Marne • Juin 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_pge.jpg" alt="Pie-grièche écorcheur" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Pie-grièche écorcheur</div>
+            <div class="photo-sci"><em>Lanius collurio</em></div>
+            <div class="photo-meta">Seine-et-Marne • Juillet 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_heron.png" alt="Héron pourpré" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Héron pourpré</div>
+            <div class="photo-sci"><em>Ardea purpurea</em></div>
+            <div class="photo-meta">Charente-Maritime • Août 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_chardo.jpg" alt="Chardonneret élégant" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Chardonneret élégant</div>
+            <div class="photo-sci"><em>Carduelis carduelis</em></div>
+            <div class="photo-meta">Loire-Atlantique • Mai 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_becass.png" alt="Bécassine double" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Bécassine double (et Pigeon ramier)</div>
+            <div class="photo-sci"><em>Gallinago media</em></div>
+            <div class="photo-meta">Loire-Atlantique • Août 2026</div>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" onclick="openLightbox(this)">
+          <img src="images/fr_orite.jpg" alt="Orite à longue queue" loading="lazy" />
+          <figcaption class="photo-caption">
+            <div class="photo-species">Orite à longue queue</div>
+            <div class="photo-sci"><em>Aegithalos caudatus</em></div>
+            <div class="photo-meta">Seine-et-Marne • Juillet 2026</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    </main>
+
+  <!-- Pied de page / Contact -->
+  <footer id="contact">
+    <p><strong>Joseph Moulènes</strong> • Mobile France entière</p>
+    <p style="margin-top: 8px;">
+      <a href="mailto:jmoulenes@gmail.com">jmoulenes@gmail.com</a> •
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </footer>
+
+  <!-- Fenêtre d'agrandissement des photos -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Fermer">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-text" class="lightbox-text"></div>
+  </div>
+
+  <script>
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const species = card.querySelector('.photo-species').textContent;
+      const meta = card.querySelector('.photo-meta').textContent;
+
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt;
+      document.getElementById('lightbox-text').innerHTML = `<strong>${species}</strong><br>${meta}`;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
